@@ -7,7 +7,7 @@ Aplicação Streamlit para busca e análise de imóveis em Porto Alegre. O site 
 ```text
 .
 ├── app.py                    # Aplicação web (somente leitura local)
-├── poa_dados.py              # Leitura, limpeza e normalização do CSV
+├── Scrapping&Formatação.ipynb# Scrapping, limpeza e normalização do CSV
 ├── poa_busca.py              # Filtros, funil e ranking
 ├── poa_ia.py                 # Integração Gemini + modo local (regex)
 ├── poa_geo.py                # Funções geográficas e cache
