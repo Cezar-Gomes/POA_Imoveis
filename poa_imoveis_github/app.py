@@ -29,8 +29,10 @@ st.set_page_config(page_title="POA Imóveis", page_icon="🏣", layout="wide")
 @st.cache_data(show_spinner="Carregando e limpando a base…")
 def carregar():
     # O site só lê arquivos locais. Nenhuma chamada GeoPOA/Nominatim/Overpass na inicialização.
-    bairros = pd.read_csv(geo.ARQ_BAIRROS) if os.path.exists(geo.ARQ_BAIRROS) else None
-    entorno = pd.read_csv(geo.ARQ_ENTORNO) if os.path.exists(geo.ARQ_ENTORNO) else None
+    arq_bairros = geo.ARQ_BAIRROS if os.path.isabs(geo.ARQ_BAIRROS) else os.path.join(_BASE_DIR, geo.ARQ_BAIRROS)
+    arq_entorno = geo.ARQ_ENTORNO if os.path.isabs(geo.ARQ_ENTORNO) else os.path.join(_BASE_DIR, geo.ARQ_ENTORNO)
+    bairros = pd.read_csv(arq_bairros) if os.path.exists(arq_bairros) else None
+    entorno = pd.read_csv(arq_entorno) if os.path.exists(arq_entorno) else None
     nomes = dict(zip(bairros["bairro_key"], bairros["bairro"])) if bairros is not None else None
     df, rel = carregar_base(CSV, nomes)
     if bairros is None:
