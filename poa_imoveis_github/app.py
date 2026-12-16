@@ -13,7 +13,8 @@ import poa_geo as geo
 import poa_ia as ia
 from poa_dados import carregar_base
 
-CSV = os.environ.get("POA_CSV", "imoveis_poa_TRATADO.csv")
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV = os.environ.get("POA_CSV") or os.path.join(_BASE_DIR, "imoveis_poa_TRATADO.csv")
 TIPOS = ia.TIPOS_VALIDOS
 ROTULO_PRIO = {"equilibrado": "Equilibrado", "preco": "Menor preço", "espaco": "Mais espaço",
                "localizacao": "Localização", "entorno": "Comodidades a pé"}
