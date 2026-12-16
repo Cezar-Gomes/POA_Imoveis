@@ -733,7 +733,7 @@ _PERTO = (
 )
 _FIM_LOCAL = (
     r"\s+(?:com|sem|ate|para|pra|que|e\s+(?:com|ate|que|tambem)|ou|por|"
-    r"ap|apto|num|dentro|raio|a\s+menos|longe|mas|bem|numa?|onde|perto)\b|[,;.!?]"
+    r"ap|apto|num|dentro|raio|a\s+menos|longe|mas|bem|numa?|onde|perto|se)\b|[,;.!?]"
 )
 _ENTORNO = {
     "mercado": r"mercado|supermercado",
