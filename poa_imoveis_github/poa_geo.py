@@ -17,7 +17,40 @@ import numpy as np
 import pandas as pd
 import requests
 
-from poa_dados import norm, titulo_bairro
+# -*- coding: utf-8 -*-
+"""Geografia 100% gratuita, sem chave de API:
+  * GeoPOA/SMAMUS (prefeitura)  -> polígonos de bairros e manchas de inundação CPRM
+  * Nominatim (OpenStreetMap)   -> pontos de referência (shopping, universidade, rua...)
+  * Overpass (OpenStreetMap)    -> comércio e serviços no entorno de cada bairro
+Tudo é gravado em CSV/JSON local, então a consulta externa acontece uma vez, não a cada busca.
+"""
+import difflib
+import json
+import os
+import re
+import time
+import unicodedata
+
+import numpy as np
+import pandas as pd
+import requests
+
+# ------------------------------------------------------------------ texto/normalização (antes em poa_dados.py)
+_MINUSCULAS = {"de", "da", "do", "das", "dos", "e"}
+FUNDIR_BAIRROS = {"centro": "centro historico"}
+
+
+def norm(valor) -> str:
+    """minúsculas, sem acento, espaços colapsados."""
+    if valor is None or (not isinstance(valor, str) and pd.isna(valor)):
+        return ""
+    s = unicodedata.normalize("NFKD", str(valor).lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", s)).strip()
+
+
+def titulo_bairro(chave: str) -> str:
+    return " ".join(p if p in _MINUSCULAS else p.capitalize() for p in str(chave).split())
 
 ARQ_BAIRROS = "bairros_poa.csv"
 ARQ_ENTORNO = "entorno_bairros.csv"
